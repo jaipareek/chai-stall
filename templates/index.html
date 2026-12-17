@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chai Stall</title>
+</head>
+<body>
+    <h1>Welcome to Chai Stall ☕</h1>
+    <h2>Place Your Order</h2>
+
+    <form id="orderForm">
+        <input id="customer" placeholder="Your Name" required>
+        <br><br>
+
+        <select id="chai">
+            <option>Masala Chai</option>
+            <option>Ginger Chai</option>
+            <option>Elaichi Chai</option>
+            <option>Normal Chai</option>
+        </select>
+        <br><br>
+
+        <input id="quantity" type="number" min="1"
+               placeholder="Quantity" required>
+        <br><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        document.getElementById("orderForm").onsubmit = async function(e) {
+            e.preventDefault();
+
+            const response = await fetch("/order", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    customer: document.getElementById("customer").value,
+                    chai: document.getElementById("chai").value,
+                    quantity: document.getElementById("quantity").value
+                })
+            });
+
+            const result = await response.json();
+            document.getElementById("message").innerText = result.message;
+        };
+    </script>
+</body>
+</html>
